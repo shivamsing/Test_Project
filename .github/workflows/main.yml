@@ -1,0 +1,22 @@
+name: PR Code Review
+
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Install dependencies
+        run: npm install  # or pip install -r requirements.txt for Python
+
+      - name: Run linter
+        run: npm run lint  # adjust for your project
+
+      - name: Run tests
+        run: npm test  # adjust for your project
